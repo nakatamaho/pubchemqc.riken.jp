@@ -1,0 +1,166 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title>The PubChemQC Project</title>
+</head>
+<body>
+<h1>The PubChemQC Project</h1>
+
+<p>
+Copyright © 2013-2023 NAKATA Maho, MAEDA Toshiyuki, SHIMAZAKI Tomomi, HASHIMOTO Masatomo
+</p>
+
+<h2>NEWS</h2>
+2026-12-27: The PubChemQC Project has moved to <a href="https://nakatamaho.github.io/pubchemqc.riken.jp/">https://nakatamaho.github.io/pubchemqc.riken.jp/</a>.<br>
+2023-8: <a href="https://doi.org/10.1021/acs.jcim.3c00899">The paper for the PubChemQC B3LYP/6-31G*//PM6 datastes (86 million mols.) has been published</a><br>
+
+2023-5-31: <a href="./b3lyp_pm6_datasets.html">PubChemQC B3LYP/6-31G*//PM6 datastes (86 million mols.)</a> have been released.<br>
+
+2022-8-4: The site temporarily moved to nakatamaho.riken.jp/pubchemqc.riken.jp/.<br>
+
+2022-3-23: <a href="./b3lyp_2017.html">pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz</a> JSON files for PubChemQC JCIM 2017. It does include all the properties but not the basis set information nor MO-AO matrix are included.<br>
+
+2021-8-20: <a href="./pm6_datasets.html">The PubChemQC PM6 ver.2.0.0 is released. Docker images using Postgrest for databases are available from this version and you can query molecules using these. </a> <br>
+
+2021-7-20: We uploaded a docker image of PubChemQC (JCIM 2017 B3LYP) database. <a href="./b3lyp_2017.html">You can download from here</a>.<br>
+
+
+2020-10: Our new paper has been published:<a href="https://doi.org/10.1021/acs.jcim.0c00740">PubChemQC PM6: Data Sets of 221 Million Molecules with Optimized Molecular Geometries and Electronic Properties </a><br>
+
+2020-09-03, 2020-09-07: The whole B3LYP dataset is now avaiable on Google Drive (2.0TB) and splitted by CID 25k ranges. Includes GAMESS inputfiles and output files. We strongly suggest use of <a href="https://rclone.org/">rclone</a> to download the file.<br>
+
+2020-08: <a href="./pm6_datasets.html">The PubChemQC PM6 datasets are now available.These data contain PM6 optimized structures for neutral, spin flippled, cation and anion states of molecules in PubChem</a>
+
+<!--<font size="7" color="red">
+</font> You can serch over 3.5million molecules where HOMO-LUMO gap is smaller than 1.0eV or something like that!
+and now the PubChemQC project is the subproject of The Public Computational Chemistry Database project.
+-->
+
+<h2>Datasets download</h2>
+<ul> 
+<li><a href="./b3lyp_2017.html">PubChemQC B3LYP (JCIM 2017) datasets (3 million mols.)</a>
+<li><a href="./pm6_datasets.html">PubChemQC PM6 (JCIM 2020) datasets (230 million mols.)</a>
+<li><a href="./b3lyp_pm6_datasets.html">PubChemQC B3LYP/6-31G*//PM6 datastes (86 million mols.)</a>
+</ul>
+
+<h2>Molecule Query</h2>
+
+Please use <a href="http://pccdb.org/">The Public Computational Chemistry Database Project</a>, our web interface to pubchemqc dataset.
+
+<!--
+<h2>Molecular Geometory Initial Guess Generator</h2>
+<blockquote>
+<FORM ACTION="/cgi-bin/generatemolecularinitialguess.py" METHOD="GET">
+Enter name of molecule (PubChem CID, common name, CAS number, or IUPAC name etc. Eg. "CID962", "water", "ethyl alcohol", "50-21-5", "ethanol", ...):<BR>
+<INPUT TYPE="text" NAME="name" SIZE="25"> <INPUT TYPE="submit" VALUE="submit">
+</FORM>
+</blockquote>
+-->
+
+<h2>Mission</h2>
+
+<ul>
+<li>We provide quantum chemical results for molecules of the PubChem Project: input, output, and mol files. The molecular geometires in the input files and the mol files are already optimized, you may also want to check by output files, or recalculation. 
+</ul>
+
+<h2>Citation</h2>
+<ul>
+<li> <a href="https://doi.org/10.1021/acs.jcim.3c00899">PubChemQC B3LYP/6-31G*//PM6 Data Set: The Electronic Structures of 86 Million Molecules Using B3LYP/6-31G* Calculations</a>J. Chem. Inf. Model. 2023, 63, 18, 57345754
+<li> <a href="https://doi.org/10.1021/acs.jcim.0c00740">PubChemQC PM6: Data Sets of 221 Million Molecules with Optimized Molecular Geometries and Electronic Properties </a>, J. Chem. Inf. Model. 2020, DOI: 10.1021/acs.jcim.0c00740
+<li><a href="http://pubs.acs.org/doi/abs/10.1021/acs.jcim.7b00083">Maho Nakata and Tomomi Shimazaki, "PubChemQC Project: a Large-Scale First-Principles Electronic Structure Database for Data-driven Chemistry", J. Chem. Inf. Model., 2017, 57 (6), pp 1300-1308.</a>
+<li><a href="http://scitation.aip.org/content/aip/proceeding/aipcp/10.1063/1.4938866">Nakata Maho, "The PubChemQC project: A large chemical database from the first principle calculations", AIP Conf. Proc. 1702, 090058 (2016).
+</a>
+</ul>
+
+<h2>Calculation conditions</h2>
+<ul>
+<li> Density Functional Theory and B3LYP (Becke + Slater + HF exchange, with LYP + VWN1RPA e- gas formula) functional. 
+<li> 6-31G(d) (aka 6-31G*) basis set.
+<li> Geometry optimization
+<li> Excited state calculation by time depended density functional theory, using the geometry obtained above with 6-31+G(d) basis set.
+<li> GAMESS (Linux version)
+</ul>
+<h2>How we done</h2>
+<ul>
+<li> Get molecular information from <a href="ftp://ftp.ncbi.nlm.nih.gov/pubchem/Compound/CURRENT-Full/">the PubChem Project</a>
+<li> Extract Canonical SMILES description for each molecule by <a href="http://openbabel.org/wiki/Main_Page">OpenBABEL</a>.
+<li> Obtain initial geometories as 3Dify by "--gen3d -h" by <a href="http://openbabel.org/wiki/Main_Page">OpenBABEL</a>. 	 
+<li> Perform PM3 geometry optimization calulation by <a href="http://www.msg.ameslab.gov/gamess/">GAMESS</a>.
+<li> Extract PM3 optimized geometry and perform Hartree-Fock STO-6G geometry optimization calulation by <a href="http://www.msg.ameslab.gov/gamess/">GAMESS</a>.
+
+<li> Extract Hatree-Fock STO-6G optmized geometry and perform DFT B3LYP geometry optimization calulation by <a href="http://classic.chem.msu.su/gran/gamess/index.html">Firefly</a>.
+
+<li> Extract DFT B3LYP optmized geometry and perform DFT B3LYP geometry optimization again by <a href="http://www.msg.ameslab.gov/gamess/">GAMESS</a> with tighter threshold.
+
+<li> Extract DFT B3LYP geometry and perform DFT B3LYP geometry optimization calulation again for sure, and reduce confusions for input files we provide.
+
+<li> Perform TD-DFT calulation with 6-31+G(d) for optimized geometry using B3LYP/6-31G(d), and obtain 10 lowest excited states (we added diffuse function, as excited states may contain diffuse orbitals).
+
+<li> Upload TD-DFT/DFT B3LYP input/output files.
+
+<li> Upload the mol files, too. This is for GaussView (and/or Gaussian) users and other quantum chemical program package users. In any case, you can use OpenBABEL to convert to the formats which your favorite program packages employ.
+<li> Upload results daily.
+<li> Almost everything has been automated ;-)
+</ul>
+
+<h2>Limitation</h2>
+<ul>
+<li> The results are in as is basis. We are not sure results are correct or not.
+<li> The PubChem Project provides over 75,000,000 molecules which are far beyond from our calculation capacity. (this is our challenge!)
+<li> The molecular weight should be less than 500.
+<li> Only for the singlet and neutral molecules.
+<li> Only for molecules which contain H, He, Li, Be, B, C, N, O, F, Ne, Na, Mg, Al, Si, P, S, Cl, Ar, K, Ca, Sc, Ti, V, Cr, Mn, Te, Co, Ni, Cu, Zn (basis set limitation of PM3 method, 6-31G(d) and STO-6G basis).
+</ul>
+
+<h2>How to participate?</h2>
+<ul>
+<li> Politically, you must agree to uploading results to this project as well as the PubChem Project.
+<li> You need machine(s) to run <a href="http://www.msg.ameslab.gov/gamess/">GAMESS </a>.
+<li> Then ask me ;-)
+</ul>
+
+<!--
+<h2>Our Disclaimer: Our data are in the public domain</h2>
+Our results are completely in the public domain. However, some of molecular data may be covered by patent, copyright, or other intellectual property rights. Please refer <a href="ftp://ftp.ncbi.nlm.nih.gov/pubchem/Compound/CURRENT-Full/README-Compound"> Fair Use Disclaimer of the Pubchem project</a>.
+-->
+
+<h2>History</h2>
+<ul>
+<li> 2016/8/23 : Add molecule geometry initial guess generator.
+<li> 2016/8/22 : Add molecule query. 
+<li> 2016/1/7:  Our paper has been published <a href="http://scitation.aip.org/content/aip/proceeding/aipcp/10.1063/1.4938866">The PubChemQC project: A large chemical database from the first principle calculations, Nakata Maho, AIP Conf. Proc. 1702, 090058 (2015).</a>
+<li> 2015/5/27 : Over 2 million molecules (2122146 molecules (excited states are available for 2016173 molecules) last updated : Wed May 27 02:39:30 JST 2015)
+<li> 2015/5/4 : Our paper has been accepted by CC symposium in ICCMSE 2015.
+<li> 2014/4/24 : Add excited states by TDDFT calculation.
+<li> 2014/4/4 : This project has been moved to RIKEN, compress log files by <a href="http://tukaani.org/xz/">xz</a> with 50,000 molecules!
+<li> 2013/12/21 : This project has been launched.
+</ul>
+
+<h2>Acknowledgment</h2>
+<ul>
+<li>Horikosi, Masashi (horikoshi.masashi@intel.com)
+</ul>
+
+<h2>References</h2>
+<ul>
+<li> <a href="http://www.msg.ameslab.gov/GAMESS/">GAMESS:  "General Atomic and Molecular Electronic Structure System" M.W.Schmidt, K.K.Baldridge, J.A.Boatz, S.T.Elbert, M.S.Gordon, J.H.Jensen, S.Koseki, N.Matsunaga, K.A.Nguyen, S.Su, T.L.Windus, M.Dupuis, J.A.Montgomery J. Comput. Chem., 14, 1347-1363(1993), "Advances in electronic structure theory: GAMESS a decade later" M.S.Gordon, M.W.Schmidt pp. 1167-1189, in "Theory and Applications of Computational Chemistry: the first forty years" C.E.Dykstra, G.Frenking, K.S.Kim, G.E.Scuseria (editors), Elsevier, Amsterdam, 2005.</a>
+<li> <a href="http://openbabel.org/wiki/Main_Page">OpenBabel: N M O'Boyle, M Banck, C A James, C Morley, T Vandermeersch, and G R Hutchison. "Open Babel: An open chemical toolbox." J. Cheminf. (2011), 3, 33. DOI:10.1186/1758-2946-3-33,  The Open Babel Package, version 2.3.1 http://openbabel.org (accessed Oct 2011) </a>
+<li> <a href="http://pubchem.ncbi.nlm.nih.gov/">The PubChem Project: Bolton E, Wang Y, Thiessen PA, Bryant SH. PubChem: Integrated Platform of Small Molecules and Biological Activities. Chapter 12 IN Annual Reports in Computational Chemistry, Volume 4, American Chemical Society, Washington, DC, 2008 Apr.</a>
+<li> <a href="http://jmol.sourceforge.net/">Jmol: an open-source Java viewer for chemical structures in 3D. http://www.jmol.org/ </a>
+<li> Alex A. Granovsky, Firefly version 8.0, www http://classic.chem.msu.su/gran/firefly/index.html
+</ul>
+
+<h2>Developers</h2>
+<ul>
+<li> <a href="https://nakatamaho.riken.jp/">NAKATA Maho</a>
+<li> MAEDA Toshiyuki
+<li> SHIMAZAKI Tomomi
+<li> HASHIMOTO Masatomo
+</ul>
+
+<hr>
+<a href="mailto:maho.nakata@gmail.com">maho.nakata@gmail.com</a>
+</body>
+</html>

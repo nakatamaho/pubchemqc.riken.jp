@@ -1,0 +1,105 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title>The PubChemQC Project</title>
+
+<h1 id="the-experimental-postgresql-database-of-pubchemqc-jcim2017">The experimental PostgreSQL database of PubChemQC B3LYP (JCIM2017)</h1>
+<p>This directory contains the experimental PostgreSQL database that hold all the JSON files in the datasets. The following is a brief tutorial on how to use the database. 2021/7/20, T. Maeda </p>
+
+<h3 id="license">License</h3>
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />The PubChemQC B3LYP (JCIM2017) datasets are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+</p>
+
+<h3 id="install-the-prerequisites-if-necessary.">Install the prerequisites, if necessary.</h3>
+<ul>
+<li><a href="https://docs.docker.com/get-docker/">Docker</a></li>
+<li><a href="https://docs.docker.com/compose/install/">Docker Compose</a></li>
+</ul>
+<h3 id="unpack-the-compressed-archive.">Unpack the compressed archive.</h3>
+<p>Because the database file is packed as <code>tar.gz</code>, we need to unpack it first, as follows:</p>
+<pre><code>% tar xvzf (the name of the database)-postgrest-docker-compose.tar.gz</code></pre>
+<h2 id="launch-and-shutdown-the-database">Launch and shutdown the database</h2>
+<p>Because the database is made as a <a href="https://docker.com/">Docker</a> container with <a href="https://docs.docker.com/compose/">Docker Compose</a>, it can be operated by <code>docker-compose</code>, as follows:</p>
+<h3 id="launch-the-database">Launch the database</h3>
+<pre><code>% cd (the directory extracted from the compressed archive)
+% docker-compose up -d --build</code></pre>
+<h3 id="shutdown-the-database">Shutdown the database</h3>
+<pre><code>% cd (the directory extracted from the compressed archive)
+% docker-compose down</code></pre>
+<h2 id="change-the-password-of-the-superuser-of-the-database-optional-but-recommended">Change the password of the superuser of the database (optional but recommended)</h2>
+<p>In the initial state, the superuser of the database has the name <code>pgrest</code> and its password is configured as the variable <code>DB_PASSWORD</code> in <code>.env</code> file. Therefore, it is strongly recommended to change the password from the viewpoint of security, as follows:</p>
+<ol type="1">
+<li><p>Launch the database, if it is not running.</p></li>
+<li>Launch <code>psql</code> (the interactive terminal of PostgreSQL) and connect to the database (<code>db</code>) as the superuser (<code>pgrest</code>), as follows.</li>
+</ol>
+<pre><code>% docker exec -it $(docker-compose ps -q db) psql -U pgrest db</code></pre>
+<p>The above command will print the following outputs:</p>
+<pre><code>psql (13.2 (Debian 13.2-1.pgdg100+1))
+Type &quot;help&quot; for help.
+
+db=# </code></pre>
+<ol start="3" type="1">
+<li>Change the password Then, run the command <code>\password</code> as follows:</li>
+</ol>
+<pre><code>db=# \password</code></pre>
+<p>The command requires the new password to be set (twice), as follows:</p>
+<pre><code>Enter new password: 
+Enter it again: 
+db=# </code></pre>
+<ol start="4" type="1">
+<li>Exit <code>psql</code></li>
+</ol>
+<pre><code>db=# \q</code></pre>
+<ol start="5" type="1">
+<li>Shutdown the database.</li>
+</ol>
+<pre><code>% docker-compose down</code></pre>
+<ol start="6" type="1">
+<li><p>Modify <code>.env</code> file to bind <code>DB_PASSWORD</code> to the new password.</p></li>
+<li>Launch the database, if necessary.</li>
+</ol>
+<pre><code>% docker-compose up -d --build</code></pre>
+<h2 id="query-the-database">Query the database</h2>
+<p>In order to make a query to the database, we first need to know the name of the table in the database, and then able to make a query with the name, as follows:</p>
+<ol type="1">
+<li>Obtain the name of the table</li>
+</ol>
+<p>The following command will show the name of the table in the database:</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;\dt&quot;</code></pre>
+<ol start="2" type="1">
+<li>Query the table</li>
+</ol>
+<p>There are two methods for querying the database: <code>psql</code> and PostgREST:</p>
+<h3 id="method-1-psql-the-interactive-terminal-of-postgresql">Method 1: <code>psql</code> (the interactive terminal of PostgreSQL)</h3>
+<p>For example, the following command show the row of the molecule whose PubChem CID is 962 in the table <code>b3lyp_2017</code>:</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;SELECT * FROM b3lyp_2017 WHERE cid = 962&quot;</code></pre>
+<p>The following command show the rows of the molecules whose PubChem CIDs are between 950 and 1000:</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;SELECT * FROM b3lyp_2017 WHERE cid BETWEEN 950 AND 1000&quot;</code></pre>
+<p>The following command show only CIDs and HOMO-LUMO gaps of the molecules whose PubChem CIDs are between 950 and 1000:</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;SELECT cid,data-&gt;&#39;properties&#39;-&gt;&#39;energy&#39;-&gt;&#39;alpha&#39;-&gt;&#39;gap&#39; FROM b3lyp_2017 WHERE cid BETWEEN 950 AND 1000&quot;</code></pre>
+<p>Further information on querying the database with SQL is available from, for example, the following links to the manual of PostgreSQL: * https://www.postgresql.org/docs/current/tutorial-select.html * https://www.postgresql.org/docs/current/queries.html</p>
+<h3 id="method-2-postgrest-a-restful-api-frontend-server-for-postgresql-databases">Method 2: PostgREST (a RESTful API frontend server for PostgreSQL databases)</h3>
+<p><a href="https://postgrest.org">PostgREST</a> is an HTTP server that talks to a PostgreSQL database and provides RESTful API to users for accessing the database. That is, we are able to query the database via PostgREST with any HTTP client. PostgREST is automatically launched when the database is launched with <code>docker-compose up -d --build</code> because the configuration file of <code>docker-compose</code> (<code>docker-compose.yml</code>) contains the settings for launching PostgREST on port 3000.</p>
+<p>For example, the following command show the entry of the molecule whose PubChem CID is 962 in the table <code>b3lyp_2017</code>:</p>
+<pre><code>% curl &#39;http://localhost:3000/b3lyp_2017?cid=eq.962&#39;</code></pre>
+<p>The following command show the entries of the molecules whose PubChem CIDs are between 950 and 1000:</p>
+<pre><code>% curl &#39;http://localhost:3000/b3lyp_2017?and=(cid.gte.950,cid.lte.1000)&#39;</code></pre>
+<p>The following command show only CIDs and HOMO-LUMO gaps of the molecules whose PubChem CIDs are between 950 and 1000:</p>
+<pre><code>% curl &#39;http://localhost:3000/b3lyp_2017?select=cid,data-&gt;properties-&gt;energy-&gt;alpha-&gt;gap&amp;and=(cid.gte.950,cid.lte.1000)&#39;</code></pre>
+<p>Further information on querying the database with PostgREST is available from the following link to the manual of PostgREST: * https://postgrest.org/en/stable/api.html</p>
+<h2 id="create-indexes-for-the-database-optional-but-recommended">Create indexes for the database (optional but recommended)</h2>
+<p>Please note that querying the table may take significant amounts of time. Indexing the table (explained below) will help to improve query performance. This experimental PostgreSQL database for PubChemQC (JCIM2017) includes indexes for ‘properties’ -&gt; ‘energy’ -&gt; ‘alpha’ -&gt; ‘gap’, ‘properties’ -&gt; ‘energy’ -&gt; ‘alpha’ -&gt; ‘homo’, ‘properties’ -&gt; ‘energy’ -&gt; ‘alpha’ -&gt; ‘lumo’, ‘properties’ -&gt; ‘energy’ -&gt; ‘beta’ -&gt; ‘gap’, ‘properties’ -&gt; ‘energy’ -&gt; ‘beta’ -&gt; ‘homo’, ‘properties’ -&gt; ‘energy’ -&gt; ‘beta’ -&gt; ‘lumo’, and ‘properties’ -&gt; ‘total dipole moment’.</p>
+<p>For example, the following command was used to create an index on the HOMO-LUMO gaps (alpha) in the table <code>b3lyp_2017</code>:</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;CREATE INDEX alpha_gap_index ON b3lyp_2017 (((data -&gt; &#39;properties&#39; -&gt; &#39;energy&#39; -&gt; &#39;alpha&#39; -&gt; &#39;gap&#39;) :: NUMERIC)); &quot;</code></pre>
+<p>With the above-created index, the following query, which shows the molecules whose HOMO-LUMO gaps are between 9.7 and 9.8, will take only a few seconds (it will take a lot of time without the index):</p>
+<pre><code>% docker exec -i $(docker-compose ps -q db) psql -U pgrest db -c &quot;SELECT cid,data-&gt;&#39;properties&#39;-&gt;&#39;energy&#39;-&gt;&#39;alpha&#39;-&gt;&#39;gap&#39; FROM b3lyp_2017 WHERE (data -&gt; &#39;properties&#39; -&gt; &#39;energy&#39; -&gt; &#39;alpha&#39; -&gt; &#39;gap&#39;) :: NUMERIC BETWEEN 9.7 and 9.8&quot;</code></pre>
+<p>Please be careful that creating indexes may take a lot of time and an extra disk space.</p>
+<p>Further information on creating indexes is available from the following link to the manual of PostgreSQL: * https://www.postgresql.org/docs/current/indexes.html</p>
+
+This work is done by T. Maeda and M. Nakata.
+<hr>
+<a href="mailto:maho.nakata@gmail.com">maho.nakata@gmail.com</a>
+</body>
+</html>

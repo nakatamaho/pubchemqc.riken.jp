@@ -1,0 +1,79 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title>The PubChemQC PM6 datasets</title>
+</head>
+<body>
+
+<h1>The PubChemQC PM6 datasets</h1>
+
+<h2>License and Copyright</h2>
+
+<p>
+Copyright © 2019,202,2021 NAKATA Maho, MAEDA Toshiyuki, SHIMAZAKI Tomomi, HASHIMOTO Masatomo
+</p>
+<p>
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />The PubChemQC PM6 datasets are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+</p>
+
+<h2>News</h2>
+
+2021-08-20: PubChemQC PM6 ver2.0.0 is available. We added experimental databases using Docker compose, smaller subsets CHON300noSalt and CHNOPSFCl300noSalt, and raw Gaussian output files. By using databases you can query molecules very easily! <br><br>
+
+
+<h2>Downloads</h2>
+<ul>
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EuaSGqQWCkpBnCBHMcw5DGABFpjRzthHM8EwwKIbYip4Wg">The whole PubChemQC PM6 dataset (ver.2.0.0) can be downloaded from here. </a> (total > 20TB)
+
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EvNBvrzfoGRCn8xV98fw1_YByeRQ4AmkHUnDz4BtBZX8BQ"> The PubChemQC PM6 experimental databases </a>.Seven subsets are avaiable; and some of them are splitted.
+
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EoJubAmtXU9KhRq3Ehec3lgBUAO1UOj-j40fJAEwmt94WA"> The PubChemQC PM6 json files</a>. Seven subsets are avaiable.
+
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EuXl6AMG4ZBBvmC66oFFzT4Bw-eiIAriI20MHJm9jPWaUg"> The PubChemQC PM6 raw input/output files </a>.  (total > 20TB)
+
+</ul>
+
+<h2>How to use docker databases</h2>
+<a href="pm6_docker.html">Please refer this page</a>.
+
+<h2>Older versions</h2>
+
+<a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/Ej-kRr218o5GgEJR4N-JMoEB_dUTnGRO3bBKFDAeM2OvcA">The PubChemQC PM6 dataset (ver.1.0.3.3) can be downloaded from here.</a><br>
+
+<a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EseFJkCpd8BAuGVstGOqtC8BwOG8MVuSLttmZqOCu284hw">The PubChemQC PM6 dataset (ver.1.0.3.2) can be downloaded from here.</a><br>
+
+<a href="https://chibakoudai.sharepoint.com/:f:/s/stair01/EhxL1FhYtCFLqhJdJWg1J4sBbQB9e4IObqX56UuQ31xHPQ">The PubChemQC PM6 dataset (ver.1.0.3.1) can be downloaded from here.</a><br>
+
+<a href="https://chibakoudai.sharepoint.com/:f:/s/stair06/EmdbU5BHfJxNrA9hIxKOlAABlCCCZWJ4YhpS1qcuqVQpKw">The PubChemQC PM6 dataset (ver.1.0.3) can be downloaded from here.</a><br>
+
+<a href="https://chibakoudai.sharepoint.com/:f:/s/stair06/Em4DRzlWjFVPv0lZjFiECxUB6Ytgi7_nfV1ekttyYI5tAQ">The PubChemQC PM6 dataset (ver.1.0.0) can be downloaded from here.</a>
+
+
+<h2>History</h2>
+2020-10-26: <a href="https://pubs.acs.org/doi/10.1021/acs.jcim.0c00740">PubChemQC PM6: Data Sets of 221 Million Molecules with Optimized Molecular Geometries and Electronic Properties</a> is now published.<br><br>
+2020-09-08: update to <a href="https://drive.google.com/drive/u/0/folders/1nqoWKZR7oB33YFIKI7FFKeqqOoVOpKr1">1.0.3.3</a>. Now salts are included for CHNOPSFClNaKMgCa datasets. <br><br>
+2020-08-19: an essential part of <a href="pm6_scripts.html">jobscripts have been uploaded </a>. These scripts are just for reference. <br><br>
+
+2020-06-24: update to 1.0.3.2. Remake sub-datasets to use mnemonic like CHON and CHNOPS. No changes are made expept for the sub-dataset4. We add Mg to sub-dataset4 so that cover the most common elements of human body except for Fluorine. <br><br>
+
+2020-06-21: Sub-Datasets are added: (1) contains C, H, N and O elements, molecular weight less than 500, and no salt.
+
+(2) contains C, H, N, O, S and P elements, molecular weight less than 500, and no salt.
+
+(3) contains C, H, N, F, Cl, O, S and P elements, molecular weight less than 500, and no salt.
+
+(4) contains C, H, N, F, Cl, O, S, P, K, Na and Ca elements, molecular weight less than 500. No changes in the fullset; just added sub-datasets.<br><br>
+
+2019-05-29: Ver.1.0.3 is released<br><br>
+2019-02-28: Ver.1.0 is released
+
+<h2>Reference</h2>
+
+(published version) <a href="https://pubs.acs.org/doi/10.1021/acs.jcim.0c00740">PubChemQC PM6: Data Sets of 221 Million Molecules with Optimized Molecular Geometries and Electronic Properties</a><br>
+(arXiv version) <a href="https://arxiv.org/abs/1904.06046">PubChemQC PM6: A dataset of 221 million molecules with optimized molecular geometries and electronic properties</a>
+<hr>
+    <address><a href="mailto:maho@riken.jp">Nakata Maho</a></address>
+</body>
+</html>

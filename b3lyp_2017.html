@@ -1,0 +1,273 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 3.2 Final//EN">
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title>The PubChemQC Project</title>
+
+<h1 id="pubchemqc-jcim2017">The PubChemQC B3LYP data (JCIM2017)</h1>
+<p>This directory contains the whole raw data, json processed data, and the experimental PostgreSQL database that hold all the JSON files in the datasets.</p>
+
+<h3 id="license">License</h3>
+<a rel="license" href="http://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />The PubChemQC B3LYP (JCIM2017) datasets are licensed under a <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</a>.
+</p>
+
+<h2 id="download-database">Docker (Postgresql) database</h3>
+<ul>
+  <li> <a href="https://archive.org/download/pubchemqc-jcim2017-postgresql-docker/postgrest-docker-compose-b3lyp_gin_and_ginp_index-20200725-230753.4168985229d8981ed5ed6c48ea92071c.tar.xz">Download from here</a>
+  <li> postgrest-docker-compose-b3lyp_gin_and_ginp_index-20200725-230753.4168985229d8981ed5ed6c48ea92071c.tar.xz(23.3GiB)
+  <li> md5sum: 4168985229d8981ed5ed6c48ea92071c </li>
+  <li> sha256sum: aee32e5d4915e4ae47e1a972d367460fe0dc1e61c49a5c693f3d63bbe8b002d5 </li>
+<li> Download by wget
+<pre>
+$ wget https://archive.org/download/pubchemqc-jcim2017-postgresql-docker/postgrest-docker-compose-b3lyp_gin_and_ginp_index-20200725-230753.4168985229d8981ed5ed6c48ea92071c.tar.xz
+</pre>
+<li> Check by md5sum and sha256sum
+<pre>
+$ md5sum postgrest-docker-compose-b3lyp_gin_and_ginp_index-20200725-230753.4168985229d8981ed5ed6c48ea92071c.tar.xz
+4168985229d8981ed5ed6c48ea92071c
+$ shasum -a 256
+aee32e5d4915e4ae47e1a972d367460fe0dc1e61c49a5c693f3d63bbe8b002d5
+</pre>
+</ul>
+
+<h2 id="whole-database">The Whole input/output files</h2>
+<ul>
+<li> filename : b3lyp_2017.tar (2.0TB, splitted)
+<li> MD5 sum : c464623d63d4a46405e7fe864c78206a
+<li> SHA256 sum:8360036a610977d0aae23e36cf2028ce96e1a43184008b6f6813169f034d4092 
+<li> Note: To download b3lyp_2017.tar, download all ".rclone_chunk.???" files and concatinate these files or rclone.
+
+<li> <a href="https://archive.org/details/pubchemqc">Download from here:</a>
+<ul>
+<li> download using wget and extract
+<pre>
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.00"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.01"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.02"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.03"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.04"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.05"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.06"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.07"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.08"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.09"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.10"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.11"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.12"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.13"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.14"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.15"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.16"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.17"
+wget "https://archive.org/download/pubchemqc/b3lyp_2017.tar.18"
+</pre>
+<li> MD5sums
+<pre>
+e3cf602b4342fa83c9e8dcc99c2747e1  b3lyp_2017.tar.00
+65068e9cd12b9f1839080bad1c7b3314  b3lyp_2017.tar.01
+bb27bd5902509da4abaae3bdce56cc6f  b3lyp_2017.tar.02
+dba5d8a0441d0dece3753241c69aed7e  b3lyp_2017.tar.03
+72831513adbcfe48d485dd24e67d8a4e  b3lyp_2017.tar.04
+136a7040c275afe802e69bc76a47507f  b3lyp_2017.tar.05
+e08d0b3cec704a71e1e5fa73fb415fd9  b3lyp_2017.tar.06
+22f3aa9431921838dbdb0570516016ff  b3lyp_2017.tar.07
+1352f0b02743aacfda8d2745afc8dd81  b3lyp_2017.tar.08
+59fa37e002e36a3791025e8fac4cdd20  b3lyp_2017.tar.09
+aafb0728b5428acdee5748a283047d32  b3lyp_2017.tar.10
+4e0a22f1949f1e6197e15154b28f14b6  b3lyp_2017.tar.11
+22f18174ad6f4f307dc385337be321ea  b3lyp_2017.tar.12
+622b398a595214ec3babf6e24a7c4d26  b3lyp_2017.tar.13
+4a42902ddc530097d0a49324b01d52c6  b3lyp_2017.tar.14
+16780bdf1ca7c9b5100870a56f27ca55  b3lyp_2017.tar.15
+bc1c5c5b6ef35b75ef5f0a292e61848c  b3lyp_2017.tar.16
+29fe35e96a483b45c9af9126fe758cbc  b3lyp_2017.tar.17
+c894760d9e218e2707d374b18f99e5f2  b3lyp_2017.tar.18
+</pre>
+
+<li> MD5sum of Whole file
+<pre>
+c464623d63d4a46405e7fe864c78206a
+$ cat b3lyp_2017.tar.?? | md5sum
+c464623d63d4a46405e7fe864c78206a -
+</pre>
+<li> extract
+<pre>
+cat b3lyp_2017.tar.?? | tar xvf - 
+</pre>
+</ul>
+
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair02/ElGn6YiFEvpCsp-PhE16nlYBkmauaN8nSUJr8fJFKAPivw">or download from here:</a>
+<ul>
+<li> download by wget and extract
+<pre>
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/Eaw6n5ExGCRNqXFHX2IlvugBHnmJ2cJjppcx2irONun1UA?download=1" -O b3lyp_2017.tar.rclone_chunk.001
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EaFkfx4HrlBJgk7aY5neo5sB27YyttOxtdkD3yIRUBAolw?download=1" -O b3lyp_2017.tar.rclone_chunk.002
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EeixKe523GJAgn-iDi5ORjIB22D6x_pqyhsMv8FHA2cN2A?download=1" -O b3lyp_2017.tar.rclone_chunk.003
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EU5UeU8M45FAqVA7B43Flb8B-HBrY2KMdX_KCnjpoXMXRA?download=1" -O b3lyp_2017.tar.rclone_chunk.004
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EfOCLq6911hPjeBdfALoDvwB0S7KywheqLlpavap14f05g?download=1" -O b3lyp_2017.tar.rclone_chunk.005
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EW09RI-aXktJnIKb7VBVx_AB5q32yvPxsLt9NTDuEDv3tQ?download=1" -O b3lyp_2017.tar.rclone_chunk.006
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EXYUuOSSJgFHuqQLnmOccboBeXelcRgvcVBiNhqxPoL1nQ?download=1" -O b3lyp_2017.tar.rclone_chunk.007
+wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/EZYSq_qmFcNAhGNWauGv-pMBA7CtqwZrSIh5R4W0VbOUTA?download=1" -O b3lyp_2017.tar.rclone_chunk.008
+</pre>
+
+<li> check by md5sum and sha256sum (download sometimes fail, so you *HAVE TO* check md5sums) 
+If your files have wrong md5sums, you must re-download.
+<pre>
+$ md5sum b3lyp_2017.tar.rclone_chunk.00?
+e728e35a57538e77cc3a845f753aabe1  b3lyp_2017.tar.rclone_chunk.001
+22ae0717771a0fc22df8aa00eabf0e88  b3lyp_2017.tar.rclone_chunk.002
+4fa7d6c9c990c092b0e22bc70314ea73  b3lyp_2017.tar.rclone_chunk.003
+0184c52e86147f8f7507a064004a7442  b3lyp_2017.tar.rclone_chunk.004
+8a4008567be61762cd33ee044e94e0c8  b3lyp_2017.tar.rclone_chunk.005
+953b122d9074b172e95f807678b28f4d  b3lyp_2017.tar.rclone_chunk.006
+e0bb259e7e8c26607c62040c5874373f  b3lyp_2017.tar.rclone_chunk.007
+dd954ca8766a9535bccedac894363c5e  b3lyp_2017.tar.rclone_chunk.008
+$ cat b3lyp_2017.tar.rclone_chunk.00? | md5sum
+c464623d63d4a46405e7fe864c78206a -
+$ cat b3lyp_2017.tar.rclone_chunk.00? | sha256sum
+8360036a610977d0aae23e36cf2028ce96e1a43184008b6f6813169f034d4092 -
+</pre>
+<li> extract
+<pre>
+cat b3lyp_2017.tar.rclone_chunk.00? | tar xvf - 
+</pre>
+</li>
+
+</ul>
+</ul>
+
+<ul>
+<li> Whole input/output files, splitted by CID 25000 range.
+<li> <a href="https://chibakoudai.sharepoint.com/:f:/s/stair02/EoPPbZKW-MZEpt-1r60-a9EBuKPrUIPbYoiXtEdJ6RDmlg">Download from here</a>.
+</ul>
+
+<h2 id="database-json">Whole dataset processed by json</h2>
+<ul>
+<li> <a href="https://chibakoudai.sharepoint.com/:u:/s/stair02/Ed9Z16k0ctJKk9nQLMYFHYUBp_E9zerPApRaWTrOIYN-Eg">filename : pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz (24GB)</a>
+<li> MD5 sum : 10150017a15274edd1e5ed06ad5831de
+<li> SHA256 sum: 0eef77c2818c190ef8183cd3e92110f021c7c217fe69686af7b3bfe0a760dddd
+<li> Download by wget
+<pre>
+$ wget "https://chibakoudai.sharepoint.com/:u:/s/stair02/Ed9Z16k0ctJKk9nQLMYFHYUBp_E9zerPApRaWTrOIYN-Eg?download=1" -O pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz
+</pre>
+<li> Check by md5sum and sha256sum
+<pre>
+$ md5sum pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz
+10150017a15274edd1e5ed06ad5831de  pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz
+$ sha256sum pubchemqc_jcim2017_jsons.10150017a15274edd1e5ed06ad5831de.tar.gz
+0eef77c2818c190ef8183cd3e92110f021c7c217fe69686af7b3bfe0a760dddd
+</pre>
+
+</ul>
+
+<!--
+<h2 id="howtouse">How to download database using rclone located in Microsoft OneDrive</h2>
+Please use rclone! Setting up rclone is a little bit tedious, though, downloading files using rclone is a breeze.
+
+<ul>
+<li> Install Ubuntu 22.04 and start X window.
+<li> Install rclone on Ubuntu 22.04
+<pre>
+$ sudo apt install rclone
+</pre>
+<li> config rclone
+<br>
+type "rclone config"
+<pre>
+$ rclone config
+2022/10/04 11:45:46 NOTICE: Config file "/home/maho/.config/rclone/rclone.conf" not found - using defaults
+No remotes found - make a new one
+n) New remote
+s) Set configuration password
+q) Quit config
+n/s/q>
+</pre>
+input "n" (New remote), then input "remote" (then you'll see a flood of output, but don't worry) as follows:
+<pre>
+name> remote
+Type of storage to configure.
+Enter a string value. Press Enter for the default ("").
+Choose a number from below, or type in your own value
+ 1 / 1Fichier
+   \ "fichier"
+ 2 / Alias for an existing remote
+   \ "alias"
+ 3 / Amazon Drive
+   \ "amazon cloud drive"
+...
+XX / Microsoft OneDrive
+   \ "onedrive"
+...
+</pre>
+Input "onedrive" as follows:
+<pre>
+Storage> onedrive
+** See help for onedrive backend at: https://rclone.org/onedrive/ **
+
+Microsoft App Client Id
+Leave blank normally.
+Enter a string value. Press Enter for the default ("").
+client_id>
+</pre>
+just press enter; no client_id is needed at this time. Again, just press enter as follows; no client_secret is needed at this time. 
+<pre>
+Microsoft App Client Secret
+Leave blank normally.
+Enter a string value. Press Enter for the default ("").
+client_secret>
+</pre>
+press "n" for advanced config 
+<pre>
+Edit advanced config? (y/n)
+y) Yes
+n) No
+y/n> n
+</pre>
+Then, press "y" for auto config.
+<pre>
+Remote config
+Use auto config?
+ * Say Y if not sure
+ * Say N if you are working on a remote or headless machine
+y) Yes
+n) No
+y/n> y
+If your browser doesn't open automatically go to the following link: http://127.0.0.1:53682/auth?state=XXXXXXXXXXXXXXXXXX
+Log in and authorize rclone for access
+Waiting for code...
+</pre>
+If you access the URL, you'll be requested to login OneDrive account.
+<pre>
+Got code
+Choose a number from below, or type in an existing value
+ 1 / OneDrive Personal or Business
+   \ "onedrive"
+ 2 / Root Sharepoint site
+   \ "sharepoint"
+ 3 / Type in driveID
+   \ "driveid"
+ 4 / Type in SiteID
+   \ "siteid"
+ 5 / Search a Sharepoint site
+   \ "search"
+Your choice>
+</pre>
+Then choose "2"
+<pre>
+Your choice> 2
+</pre>
+
+</ul>
+-->
+
+
+<h2 id="howtouse">How to use Docker database</h2>
+<a href="b3lyp_2017_docker_postgresql.html">How to use Docker database (JCIM 2017)</a>
+
+<br>
+This work is done by T. Maeda and M. Nakata.
+<hr>
+<a href="mailto:maho.nakata@gmail.com">maho.nakata@gmail.com</a>
+</body>
+</html>
